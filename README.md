@@ -1,70 +1,109 @@
-# Phonics Sound Lab — IPA License Manager
+# IPA English — Phonics Sound Lab
 
-**IPA License Manager** là công cụ quản trị bản quyền ngoại tuyến (**offline-first**) dành cho quản trị viên của phần mềm học phát âm tiếng Anh **Phonics Sound Lab**. Ứng dụng hỗ trợ cấp phát khóa bản quyền bảo mật cao, quản lý hệ thống đối tác bán hàng (**KOL / Affiliate**), quản lý mã giảm giá và gửi thông báo đơn hàng/hoa hồng tự động qua **Telegram Bot**.
-
-> **Lưu ý phát hành:** Repository này chỉ phân phối **bộ cài đặt / tệp thực thi chính thức** tại mục **Releases**, không công khai mã nguồn.
+> **Học phát âm & nhận diện 48 âm IPA tiếng Anh qua phương pháp Phonics, âm thanh – video trực quan, lộ trình ôn tập thông minh (SRS) và 7 mini-game tương tác.**
 
 ---
 
-## ✨ Tính năng chính
+## ✨ Giới thiệu
 
-### 1. Bảo mật & Quản lý bản quyền ngoại tuyến
-* **Chữ ký số Ed25519:** Cấp phát chuỗi kích hoạt `IPA1...` và tệp chứng chỉ `.ipalic` xác thực hoàn toàn ngoại tuyến trên máy tính người dùng.
-* **Khóa theo phần cứng (HWID):** Mỗi bản quyền gắn chặt với mã vân tay phần cứng duy nhất của máy tính, có kiểm tra lỗi nhập liệu tự động (**CRC16**).
-* **Két dữ liệu mã hóa AES-256-GCM:** Toàn bộ danh sách khách hàng, bản quyền, đối tác KOL, mã giảm giá và cấu hình Telegram được mã hóa cục bộ và bảo vệ bằng **Mật khẩu chính (Master Password / PIN)**.
+**IPA English — Phonics Sound Lab** là phần mềm học tiếng Anh trên máy tính **Windows 64-bit** (hoạt động **hoàn toàn offline** sau khi cài đặt), giúp người học nắm vững mối liên hệ giữa **chữ viết (Spelling/Pattern)** và **âm thanh (48 âm IPA)** để đọc chuẩn, nhớ lâu và phân biệt rõ các trường hợp ngoại lệ (*none-phonics*).
 
-### 2. Quản trị trực quan với 6 phân hệ
-1. **Tổng quan (Dashboard):** Theo dõi doanh thu thực thu, số lượng bản quyền phát hành 7 ngày gần nhất, phân bổ gói PRO (3 Tháng · 1 Năm · Trọn Đời), tổng quan doanh thu kênh KOL và trạng thái sao lưu.
-2. **Cấp mã nhanh:**
-   * Tự động bóc tách tin nhắn đặt mua từ Telegram, Zalo, WhatsApp (Họ tên khách hàng, Mã máy HWID, Gói chọn, Mã giảm giá, Liên hệ).
-   * Kiểm tra tự động hiệu lực mã giảm giá, giới hạn lượt dùng và quy tắc **mỗi máy tính chỉ áp dụng mã giảm giá 1 lần**.
-   * Tạo sẵn tin nhắn phản hồi mẫu (Tiếng Việt / Tiếng Anh) và tự động gửi thông báo đơn hàng mới cho KOL qua Telegram.
-3. **Danh sách bản quyền:** Tra cứu nhanh theo mã đơn, khách hàng, HWID, mã giảm giá hoặc KOL; hỗ trợ nâng cấp gói, xuất lại tệp `.ipalic`, cập nhật trạng thái hoàn tiền/thu hồi và xuất báo cáo Excel (CSV UTF-8).
-4. **Khách hàng & Thiết bị:** Quản lý tập trung hồ sơ khách hàng, danh sách máy tính đã kích hoạt và lịch sử mua hàng.
-5. **KOL & Mã giảm giá:**
-   * **Đối tác KOL & Thống kê:** Quản lý hồ sơ KOL, tỷ lệ `%` hoa hồng riêng, liên kết Telegram 1 chạm, thống kê doanh thu/hoa hồng theo kỳ, chốt phiếu chi (`PAY-...`) có tự động khấu trừ đơn hoàn tiền và xuất báo cáo CSV đối soát gửi KOL *(ẩn toàn bộ thông tin nhạy cảm của khách hàng)*.
-   * **Mã giảm giá:** Tạo mã giảm theo `%` (làm tròn về bội số `1.000đ`) hoặc giảm thẳng `VNĐ`, giới hạn theo gói PRO và thời gian áp dụng.
-   * **Telegram Bot & Lịch sử:** Thiết lập Bot thông báo tự động cho 3 sự kiện (*phát hành đơn mới*, *hoàn tiền*, *chốt thanh toán hoa hồng*), xem lịch sử gửi và gửi lại các tin lỗi khi có mạng.
-   * **Xuất cấu hình mã giảm giá:** Xuất tệp `promo_config.json` chỉ chứa mã giảm giá công khai để đồng bộ sang ứng dụng khách.
-6. **Kiểm định & Kho bảo mật:** Kiểm định tính hợp lệ của mã `IPA1` / tệp `.ipalic`, quản lý cặp khóa ký, đổi mật khẩu chính, sao lưu nóng cơ sở dữ liệu mã hóa và xem nhật ký thao tác hệ thống.
+- **Giao diện song ngữ:** Tiếng Việt / Tiếng Anh (chuyển đổi ngay trong ứng dụng).
+- **Hoạt động mượt mà, không cần mạng:** Kho bài học, âm thanh và dữ liệu tiến độ đều lưu trực tiếp trên máy.
+- **Tự động cập nhật:** Nhận thông báo và nâng cấp phiên bản mới trực tiếp từ ứng dụng.
 
 ---
 
-## 📐 Quy tắc tính giảm giá & Hoa hồng
+## 🚀 Tính năng nổi bật
 
-* **Giảm giá theo `%`:** Làm tròn về bội số `1.000đ` (ví dụ: gói `399.000đ` giảm `10%` → giảm `40.000đ` → thực thu `359.000đ`).
-* **Hoa hồng KOL:** Tính trên **Giá thực thu sau giảm giá**, chính xác tới từng đơn vị đồng (ví dụ: `359.000đ × 20% = 71.800đ`).
-* **Bảo toàn sổ sách:** Tỷ lệ hoa hồng và mức giảm giá được chốt cố định tại thời điểm cấp mã; thay đổi cấu hình về sau không làm sai lệch các đơn hàng cũ.
-* **Nâng cấp gói:** Đơn cũ bị thay thế vẫn giữ nguyên hoa hồng đã chốt; đơn nâng cấp mới không tự cộng hoa hồng nếu không áp dụng mã giới thiệu mới.
+### 1. Học trọn bộ 48 âm IPA theo phương pháp Phonics
+- Phân loại rõ ràng theo từng nhóm: *Nguyên âm ngắn*, *Nguyên âm dài*, *Nguyên âm đôi*, *R-controlled* và *Phụ âm*.
+- Mỗi từ đều được **tách âm tiết trực quan**, đánh dấu rõ **pattern** tạo âm và tách riêng nhóm **từ ngoại lệ (*none-phonics*)**.
+- Hỗ trợ phát âm chuẩn với **2 tốc độ nghe (`1.0x` và `0.75x`)** cùng ghi chú hướng dẫn khẩu hình song ngữ Việt – Anh.
+
+### 2. Lộ trình ôn tập thông minh (Spaced Repetition — Anki SM-2)
+- Tự động lên lịch nhắc ôn tập theo mức độ ghi nhớ của từng bài học và từng âm.
+- **Dashboard tổng quan** hiển thị ngay: tiến độ 48 âm, bài đến hạn ôn trong ngày, hoạt động trong tuần và chuỗi ngày học (**Streak**).
+- Màn hình **Tiến trình học tập** theo dõi chi tiết từng bài học, trạng thái hoàn thành và lịch ôn tập sắp tới.
+
+### 3. Thư viện IPA & Video hướng dẫn
+- Tra cứu nhanh cả 48 âm IPA, lọc theo nhóm âm và xem danh sách từ vựng minh họa.
+- Tích hợp **trình phát video hướng dẫn** và ghi chú phát âm ngay trong phần mềm.
+
+### 4. Đa hồ sơ học viên & Hệ thống Gamification
+- Tạo và quản lý tối đa **5 hồ sơ học viên độc lập** trên cùng một máy tính (phù hợp cho cả gia đình).
+- Tùy chỉnh avatar và theo dõi **thống kê học tập** theo ngày / tuần / tháng / năm.
+- Hệ thống phần thưởng tạo động lực học mỗi ngày: **XP**, **Cấp độ**, **Đá quý**, **Vương miện**, **Thượng Bảo Thần Khí** và bảng thành tựu.
+
+### 5. Hỗ trợ & Mua bản quyền ngay trong ứng dụng
+- Mục **Chưa có key? Mua bản quyền** hiển thị các gói bản quyền hiện hành, hỗ trợ nhập **mã giảm giá / mã giới thiệu** và kết nối nhanh qua **Telegram / Zalo / WhatsApp** (kèm mã QR).
+- Mục **Góp ý & Báo lỗi (Feedback)** cho phép gửi phản hồi trực tiếp khi cần hỗ trợ.
+
+---
+
+## 🎮 7 Mini-game luyện Phonics tích hợp
+
+Thay vì học thuộc lòng nhàm chán, bạn sẽ luyện phản xạ nhận diện âm, nhìn pattern và nghe–viết thông qua **7 mini-game** đa dạng:
+
+1. **Đại chiến Trái Cây & Zombies (*Fruits vs Zombies*)**
+   - Game phòng thủ sân cỏ 4×6 kết hợp Phonics: trồng trái cây theo đúng pattern (hoặc ngoại lệ) để chặn làn sóng Zombie mang từ vựng & phiên âm IPA.
+   - Tích hợp **Rocket Rada**, màn **Lộ Trình**, **Vòng 4/4 · Trái Cây Bí Ẩn** (nghe lặp lại và gõ từ tự động kiểm tra), banner chúc mừng và **Báo cáo mức độ thành thạo (Mastery)**.
+2. **Phonics Impostor**
+   - Thử thách truy tìm từ đúng âm, từ giả mạo (*Impostor*) và từ ngoại lệ (*none-phonics*) qua 3 vòng tăng độ khó: *Recognition* (Nhận diện) → *Recall* (Gợi nhớ) → *Mastery* (Thành thạo).
+3. **IPA Poker**
+   - Game thẻ bài Phonics: kéo thả các lá bài từ vựng đúng lên bức tường khớp với thẻ pattern, úp bỏ các lá bài nhiễu (*Bluff Cards*) và bấm nghe lại âm trên từng lá bài.
+4. **Hố Đen Vũ Trụ (*BlackHole Game*)**
+   - Gõ nhanh pattern hoặc cả âm tiết chứa pattern (hỗ trợ nhập cả từ đối với ngoại lệ) để vượt qua các hố đen không gian.
+   - Có chế độ gợi ý và chế độ thử thách **3 khiên** nhân `×1.5` điểm.
+5. **Trạm Radar UFO (*UFO Listening Game*)**
+   - Luyện nghe chủ động: lắng nghe phát âm và điều khiển Trạm Chỉ Huy Không Gian chặn UFO bằng cách nhập đúng pattern hoặc từ (hỗ trợ cả từ ngoại lệ). Tốc độ tăng dần theo từng màn chơi.
+6. **Cosmic Dino Game**
+   - Chạy vượt chướng ngại vật ngoài không gian gắn trực tiếp với từ vựng và pattern của âm đang học.
+7. **Dino Run Game**
+   - Khủng long chạy vượt chướng ngại vật tốc độ nhanh, luyện phản xạ phân biệt pattern đúng và pattern gây nhiễu.
+
+---
+
+## 💎 So sánh phiên bản Free & PRO
+
+| Tính năng | Miễn phí (Free) | Bản quyền PRO |
+| :--- | :---: | :---: |
+| Số lượng âm IPA | 15 / 48 âm đầu tiên (30%) | **Trọn bộ 48 / 48 âm (100%)** |
+| Học từ, tách âm tiết & nghe `0.75x` / `1.0x` | ✅ (trong 15 âm đầu) | ✅ (toàn bộ 48 âm) |
+| Thư viện video hướng dẫn | Giới hạn | **Đầy đủ** |
+| Trọn bộ 7 mini-game Phonics | Giới hạn | **Mở khóa toàn bộ** |
+| Ôn tập SRS, đa hồ sơ & Gamification | ✅ | ✅ |
+| Kích hoạt & sử dụng offline | — | ✅ (gắn theo thiết bị) |
+
+> Giá gói và ưu đãi hiện hành được hiển thị trực tiếp tại mục **Bản quyền → Chưa có key? Mua bản quyền** trong phần mềm.
 
 ---
 
 ## 💻 Yêu cầu hệ thống
 
-* **Hệ điều hành:** Windows 10 / Windows 11 (64-bit).
-* **Kết nối Internet:** Không bắt buộc khi cấp/kiểm định bản quyền (chỉ cần Internet khi sử dụng tính năng gửi thông báo tự động qua Telegram Bot).
+- **Hệ điều hành:** Windows 10 hoặc Windows 11 (64-bit)
+- **Dung lượng trống:** Tối thiểu ~200 MB
+- **Kết nối mạng:** Chỉ cần khi tải bộ cài đặt, cập nhật phiên bản mới hoặc đồng bộ bảng giá/mã ưu đãi (học tập và kích hoạt key hoạt động hoàn toàn offline).
 
 ---
 
-## 📥 Hướng dẫn tải về & Cài đặt
+## 📥 Hướng dẫn cài đặt & kích hoạt
 
-1. Truy cập mục **[Releases](../../releases)** ở cột bên phải để tải về phiên bản mới nhất:
-   * `IPA_License_Manager.exe` — Tệp chạy trực tiếp (không cần cài đặt).
-   * `IPA_License_Manager.exe.sha256` — Tệp mã băm kiểm tra toàn vẹn.
-2. *(Khuyến nghị)* Kiểm tra mã băm SHA-256 bằng PowerShell trước khi chạy:
-   ```powershell
-   Get-FileHash .\IPA_License_Manager.exe -Algorithm SHA256
-   ```
-   So sánh chuỗi kết quả với nội dung trong tệp `IPA_License_Manager.exe.sha256`.
-3. Nhấn đúp chuột vào **`IPA_License_Manager.exe`** để khởi chạy:
-   * **Lần mở đầu tiên:** Thiết lập **Mật khẩu chính (Master Password)** để tạo két dữ liệu mã hóa.
-   * **Cấu hình khóa ký:** Vào mục **Kiểm định & Kho → Kho khóa & Bảo mật** để trỏ tới thư mục chứa cặp khóa ký hiện có hoặc tạo cặp khóa mới.
-   * **Cấu hình Telegram Bot (tùy chọn):** Vào mục **KOL & Mã giảm giá → Telegram Bot & Lịch sử**, nhập Bot Token từ `@BotFather` và bấm **Kiểm tra kết nối**.
+1. **Tải bộ cài đặt mới nhất** tại trang Releases:
+   https://github.com/PingFog/ipa-phonics-english-releases/releases
+2. **Chạy tệp `IPA_English_Setup_<phiên_bản>_x64.exe`** và làm theo các bước trên màn hình (cài đặt riêng cho người dùng hiện tại, không yêu cầu quyền Administrator).
+3. **Mở ứng dụng `IPA English`**, chọn hồ sơ học viên và bắt đầu học ngay 15 âm miễn phí.
+4. **Kích hoạt bản quyền PRO** *(nếu có key)*:
+   - Mở menu → **Bản quyền** để sao chép **Mã máy (`IPA-FP-...`)** gửi khi đặt mua.
+   - Sau khi nhận mã kích hoạt (`IPA1....`) hoặc tệp chứng chỉ (`.ipalic`), dán trực tiếp mã hoặc bấm chọn tệp `.ipalic` để mở khóa ngay lập tức.
 
 ---
 
-## ⚠️ Lưu ý bảo mật & Sao lưu
+## ❓ Hỗ trợ & Góp ý
 
-* **Vị trí dữ liệu:** Cơ sở dữ liệu mã hóa được lưu độc lập tại `%LOCALAPPDATA%\PhonicsSoundLab_Admin\`, không phụ thuộc vào vị trí đặt tệp `IPA_License_Manager.exe`.
-* **Sao lưu định kỳ:** Sử dụng nút **Sao lưu ngay** trong ứng dụng để lưu trữ dự phòng cơ sở dữ liệu mã hóa và tệp khóa ký ở nơi an toàn.
-* **Phạm vi sử dụng:** Công cụ `IPA_License_Manager.exe` chỉ dành cho quản trị viên nội bộ, không chia sẻ tệp khóa ký (`private.key`) hay cơ sở dữ liệu ra bên ngoài.
+- Mở trực tiếp mục **Góp ý & Báo lỗi (Feedback)** ngay trong menu ứng dụng.
+- Hoặc mở mục **Bản quyền → Chưa có key? Mua bản quyền** để liên hệ hỗ trợ qua Telegram / Zalo / WhatsApp.
+
+---
+
+*© Phonics Sound Lab — Chúc bạn học phát âm tiếng Anh hiệu quả và hào hứng mỗi ngày!*
